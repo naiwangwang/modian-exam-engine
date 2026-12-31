@@ -51,11 +51,22 @@
 2. 打开引擎 → 设置 → **导入题库**，选择 JSON 文件即可。
 3. 欢迎把整理好的题库提 PR 放进 `banks/`，或开 Issue 分享。
 
+## 🧰 附赠：挖洞工作流技能包（`skills/`）
+
+除刷题引擎外，仓库还附带一套 **Agent Skill 格式的挖洞工作流技能**（详见 [`skills/README.md`](skills/README.md)）：
+
+- **web-src-exploit** — Web 挖洞作战手册：判据总纲 v2 + 28 份手法原文索引
+- **butian-report** — 补天漏洞报告撰写与提交规范（含自动填表参考脚本）
+- **butian-selfrun** — 补天自跑一条龙：复现截图 → 写报告 → 自动填表 → VERIFY 全绿
+
+> 仅用于授权测试与学习交流。
+
 ## 🗂 目录结构
 
 ```
 ├── index.html        # 引擎本体（含内置题库与手册，直接打开即用）
 ├── banks/            # 可导入的题库示例
+├── skills/           # 挖洞工作流技能包（web-src-exploit / butian-*）
 ├── docs/             # 题库格式说明、使用说明、截图
 └── README.md
 ```
