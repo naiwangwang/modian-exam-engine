@@ -4,6 +4,7 @@
 > 把 `index.html` 发给任何一个人，他就能开始刷题。
 
 [![在线试玩](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-%F0%9F%9A%80-blue)](https://naiwangwang.github.io/modian-exam-engine/)
+[![Star History](https://img.shields.io/badge/Star-History-ffda44)](https://star-history.com/#naiwangwang/modian-exam-engine)
 ![size](https://img.shields.io/badge/体积-1.5MB_单文件-green)
 ![license](https://img.shields.io/badge/license-MIT-orange)
 
