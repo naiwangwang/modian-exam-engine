@@ -3,7 +3,7 @@
 > 一个**单文件 HTML** 的考试刷题 / 背诵 / 知识手册系统。双击即用，零安装、零依赖、离线可用。
 > 把 `index.html` 发给任何一个人，他就能开始刷题。
 
-[![在线试玩](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-%F0%9F%9A%80-blue)](https://zhychy.github.io/modian-exam-engine/)
+[![在线试玩](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-%F0%9F%9A%80-blue)](https://naiwangwang.github.io/modian-exam-engine/)
 ![size](https://img.shields.io/badge/体积-1.5MB_单文件-green)
 ![license](https://img.shields.io/badge/license-MIT-orange)
 
@@ -28,7 +28,7 @@
 
 ## 🚀 使用
 
-**方式一（推荐）**：直接打开 [在线版](https://zhychy.github.io/modian-exam-engine/)，收藏即用。
+**方式一（推荐）**：直接打开 [在线版](https://naiwangwang.github.io/modian-exam-engine/)，收藏即用。
 
 **方式二**：下载 `index.html` 到本地，双击打开。数据存在浏览器 localStorage，不联网不丢。
 
@@ -62,8 +62,8 @@
 
 ## 🧰 相关项目
 
-- [zhychy/web-src-exploit](https://github.com/zhychy/web-src-exploit) — Web 挖洞作战手册（判据总纲 v2 + 28 份手法索引）
-- [zhychy/vuln-report-workflows](https://github.com/zhychy/vuln-report-workflows) — 各漏洞平台报告工作流技能合集（补天 ✅ / EDUSRC / NCC / CNVD 规划中）
+- [naiwangwang/web-src-exploit](https://github.com/naiwangwang/web-src-exploit) — Web 挖洞作战手册（判据总纲 v2 + 28 份手法索引）
+- [naiwangwang/vuln-report-workflows](https://github.com/naiwangwang/vuln-report-workflows) — 各漏洞平台报告工作流技能合集（补天 ✅ / EDUSRC / NCC / CNVD 规划中）
 
 ## License
 
