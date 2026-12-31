@@ -1,0 +1,67 @@
+{
+ "format": "modian-bank-v1",
+ "name": "示例题库（大数据技术分析）",
+ "papers": {
+  "期中卷": {
+   "单选": [
+    {
+     "n": 1,
+     "q": "HDFS 中默认的数据块大小（Hadoop 2.x）是（　）",
+     "opts": [
+      "A. 64MB",
+      "B. 128MB",
+      "C. 256MB",
+      "D. 512MB"
+     ],
+     "ans": "B",
+     "cats": [
+      "HDFS"
+     ],
+     "exp": "Hadoop 2.x 起默认块大小 128MB，1.x 是 64MB。"
+    },
+    {
+     "n": 2,
+     "q": "MapReduce 中 Shuffle 阶段发生在（　）",
+     "opts": [
+      "A. Map 之前",
+      "B. Map 与 Reduce 之间",
+      "C. Reduce 之后",
+      "D. 无此阶段"
+     ],
+     "ans": "B",
+     "cats": [
+      "MapReduce"
+     ],
+     "exp": "Shuffle 负责分区排序传输，位于 Map 输出到 Reduce 输入之间。"
+    }
+   ],
+   "不定项": [
+    {
+     "n": 1,
+     "q": "下列属于 Hive 组件的有（　）",
+     "opts": [
+      "A. Metastore",
+      "B. HQL 解析器",
+      "C. 执行引擎",
+      "D. NameNode"
+     ],
+     "ans": "ABC",
+     "cats": [
+      "Hive"
+     ],
+     "exp": "NameNode 属 HDFS，不是 Hive 组件。"
+    }
+   ],
+   "问答": [
+    {
+     "n": 1,
+     "q": "简述 HDFS 的读写流程。",
+     "ref": [
+      "读：客户端问 NameNode 拿块位置 → 选最近 DataNode 读取 → 校验与失败切换。",
+      "写：客户端请求 NameNode 创建文件 → 拿 DataNode 列表 → 流水线写入 Packet → 确认 → 重命名提交。"
+     ]
+    }
+   ]
+  }
+ }
+}
