@@ -70,6 +70,7 @@ select {
   background: var(--card); font-family: inherit; color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
 }
 .menu-group { font-size: 12.5px; color: var(--ink-soft); margin: 18px 0 6px; letter-spacing: 1px; border-bottom: 1.5px dashed var(--ink); padding-bottom: 4px; }
+.menu-group .mg-tip { font-size: 11.5px; letter-spacing: 0; opacity: .8; margin-left: 8px; }
 .menu-item { display: block; width: 100%; text-align: left; padding: 13px 18px; font-size: 15px; margin: 7px 0; border-radius: 8px; }
 .menu-item .meta { color: var(--ink-soft); font-size: 12px; font-weight: normal; }
 .menu-item .badge-new { border: 1.5px solid var(--orange); color: var(--orange); border-radius: 10px; font-size: 11px; padding: 1px 8px; margin-left: 6px; font-weight: bold; }
@@ -741,6 +742,16 @@ body[data-skin="bamboo"] #hero, body[data-skin="bamboo"] .tk-card, body[data-ski
   position: sticky; top: 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card);
   padding: 8px; box-shadow: 3px 3px 0 var(--ink); max-height: calc(100vh - 30px); overflow: auto;
 }
+.doc-grp { margin: 0 0 8px; }
+.doc-grp summary {
+  cursor: pointer; list-style: none; font-size: 12.5px; letter-spacing: 1px; color: var(--ink);
+  padding: 7px 8px 5px; border-bottom: 1.5px dashed var(--ink-soft); margin-bottom: 3px; user-select: none;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+}
+.doc-grp summary::-webkit-details-marker { display: none; }
+.doc-grp summary::before { content: '▸ '; font-size: 11px; color: var(--ink-soft); }
+.doc-grp[open] summary::before { content: '▾ '; }
+.doc-grp summary span { font-size: 11px; color: var(--ink-soft); letter-spacing: 0; }
 .doc-navbtn {
   display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px;
   font-size: 13.5px; line-height: 1.45; border-radius: 7px; cursor: pointer; font-family: inherit; color: var(--ink);
@@ -1982,14 +1993,31 @@ function mdToHtml(md) {
   return out.join('\n');
 }
 var DOC_CUR = '00';
+function docNavBuild() {
+  var groups = [
+    { key: 'gm', label: '绿盟班笔试', items: [] },
+    { key: 'big', label: '大数据分析与应用技术', items: [] }
+  ];
+  DOC.forEach(function (c) { (parseInt(c.id, 10) >= 20 ? groups[1] : groups[0]).items.push(c); });
+  var curBig = DOC_CUR && parseInt(DOC_CUR, 10) >= 20;
+  var html = '';
+  groups.forEach(function (g) {
+    if (!g.items.length) return;
+    var open = (g.key === 'big') === !!curBig;
+    html += '<details class="doc-grp" data-grp="' + g.key + '"' + (open ? ' open' : '') + '>' +
+      '<summary>' + g.label + '<span> ' + g.items.length + ' 篇</span></summary>' +
+      g.items.map(function (c) {
+        return '<button class="doc-navbtn" id="docnav-' + c.id + '" onclick="docSetChapter(\'' + c.id + '\')">' + esc(c.ttl) + '</button>';
+      }).join('') + '</details>';
+  });
+  $('doc-nav').innerHTML = html;
+}
 function openDoc(cid) {
   if (!DOC || !DOC.length) { uiAlert('复习资料没有打包进来（构建时未注入 doc）。', '缺少资料'); return; }
   var docLastRec = docLastGet();
   var docLastResume = (!cid && docLastRec && docLastHas(docLastRec.cid)) ? docLastRec : null;
   if (docLastResume) cid = docLastResume.cid;
-  $('doc-nav').innerHTML = DOC.map(function (c) {
-    return '<button class="doc-navbtn" id="docnav-' + c.id + '" onclick="docSetChapter(\'' + c.id + '\')">' + esc(c.ttl) + '</button>';
-  }).join('');
+  docNavBuild();
   docSetChapter(cid || DOC_CUR || '00');
   show('view-doc');
   docBmRefresh();
@@ -2010,6 +2038,10 @@ function docSetChapter(cid) {
   if (idx < 0) idx = 0;
   var c = DOC[idx];
   DOC_CUR = c.id;
+  var grpEls = document.querySelectorAll('#doc-nav details.doc-grp');
+  for (var gi = 0; gi < grpEls.length; gi++) {
+    grpEls[gi].open = ((grpEls[gi].getAttribute('data-grp') === 'big') === (parseInt(c.id, 10) >= 20));
+  }
   var html = mdToHtml(c.md);
   var prev = idx > 0 ? DOC[idx - 1] : null, next = idx < DOC.length - 1 ? DOC[idx + 1] : null;
   html += '<div class="doc-navfoot">' +
@@ -2017,7 +2049,7 @@ function docSetChapter(cid) {
     (next ? '<button class="btn small-btn primary" onclick="docSetChapter(\'' + next.id + '\')">' + esc(next.ttl) + ' →</button>' : '<span></span>') +
     '</div>';
   $('doc-main').innerHTML = html;
-  $('doc-meta').textContent = '第 ' + (idx + 1) + ' / ' + DOC.length + ' 章 · 内置理论手册（与打印版一致）';
+  $('doc-meta').textContent = '第 ' + (idx + 1) + ' / ' + DOC.length + ' 篇 · 内置理论手册（与打印版一致）';
   for (var j = 0; j < DOC.length; j++) {
     var b = $('docnav-' + DOC[j].id); if (b) b.className = 'doc-navbtn' + (DOC[j].id === c.id ? ' on' : '');
   }
@@ -3776,18 +3808,48 @@ function renderMenu() {
   /* 卷卡双列 */
   var sc = scoresLoad(), best = {};
   (sc || []).forEach(function (x) { if (!best[x.name] || x.s > best[x.name]) best[x.name] = x.s; });
-  var html = '<div class="menu-group">模拟考试 · 选一套开考（60 分钟 · 交卷自动判分）</div><div class="paper-grid">';
-  for (var name in CUR) {
-    var p = CUR[name], cn = (p['单选'] || []).length, mn = (p['不定项'] || []).length, qn = (p['问答'] || []).length;
-    var bs = best[name];
-    var tag = name.indexOf('必背') >= 0 ? '<span class="p-tag">必刷</span>' : '';
-    html += '<button class="paper-card' + (bs == null ? ' never' : '') + '" onclick="startExam(\'' + esc(name).replace(/'/g, "\\'") + '\')">' +
-      '<div class="p-name">' + esc(name) + tag + '</div>' +
-      '<div class="p-meta">' + cn + ' 单选 + ' + mn + ' 不定项 + ' + qn + ' 问答</div>' +
-      (bs == null ? '<div class="p-best">未考</div>' : '<div class="p-best">' + bs + '<small>分</small></div>') +
-      '</button>';
+  var gmNames = [], bigNames = [];
+  for (var nm0 in CUR) {
+    if (nm0.indexOf('【大数据】') === 0) bigNames.push(nm0); else gmNames.push(nm0);
   }
-  html += '</div>';
+  gmNames.sort(function (a, b) {
+    function ky(n) {
+      if (n.indexOf('模拟卷') === 0) { var mm = /（([一二三四五六七八九十]+)）/.exec(n); return '1' + ('一二三四五六七八九十'.indexOf(mm ? mm[1] : '') + 10); }
+      if (n.indexOf('考前必背') === 0) return '2';
+      return '3';
+    }
+    return ky(a) < ky(b) ? -1 : (ky(a) > ky(b) ? 1 : 0);
+  });
+  var groups = [
+    { label: '绿盟班笔试', tip: '四科 · 闭卷 60 分钟', names: gmNames },
+    { label: '大数据分析与应用技术', tip: '教材 4 篇 13 章 · 开卷', names: bigNames }
+  ];
+  var html = '';
+  groups.forEach(function (g) {
+    if (!g.names.length) return;
+    var tn = 0;
+    g.names.forEach(function (nm) { var pp = CUR[nm]; tn += (pp['单选'] || []).length + (pp['不定项'] || []).length + (pp['问答'] || []).length; });
+    html += '<div class="menu-group">' + g.label + ' · ' + g.names.length + ' 套 · ' + tn + ' 题<span class="mg-tip">' + g.tip + '</span></div><div class="paper-grid">';
+    g.names.forEach(function (name) {
+      var p = CUR[name], cn = (p['单选'] || []).length, mn = (p['不定项'] || []).length, qn = (p['问答'] || []).length;
+      var bs = best[name];
+      var tag = name.indexOf('必背') >= 0 ? '<span class="p-tag">必刷</span>' : '';
+      var parts = [];
+      if (cn) parts.push(cn + ' 单选');
+      if (mn) parts.push(mn + ' 不定项');
+      if (qn) parts.push(qn + ' 问答');
+      var full = 0;
+      (p['单选'] || []).forEach(function (q) { full += qSc(q, 2); });
+      (p['不定项'] || []).forEach(function (q) { full += qSc(q, 2); });
+      (p['问答'] || []).forEach(function (q) { full += qSc(q, 10); });
+      html += '<button class="paper-card' + (bs == null ? ' never' : '') + '" onclick="startExam(\'' + esc(name).replace(/'/g, "\\'") + '\')">' +
+        '<div class="p-name">' + esc(name) + tag + '</div>' +
+        '<div class="p-meta">' + parts.join(' + ') + ' · 满分 ' + full + '</div>' +
+        (bs == null ? '<div class="p-best">未考</div>' : '<div class="p-best">' + bs + '<small>分</small></div>') +
+        '</button>';
+    });
+    html += '</div>';
+  });
   $('menu').innerHTML = html;
   saveInfo();
   fillHomeIcons();
