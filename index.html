@@ -745,13 +745,13 @@ body[data-skin="bamboo"] #hero, body[data-skin="bamboo"] .tk-card, body[data-ski
 .doc-grp { margin: 0 0 8px; }
 .doc-grp summary {
   cursor: pointer; list-style: none; font-size: 12.5px; letter-spacing: 1px; color: var(--ink);
-  padding: 7px 8px 5px; border-bottom: 1.5px dashed var(--ink-soft); margin-bottom: 3px; user-select: none;
-  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  padding: 7px 8px 5px 18px; border-bottom: 1.5px dashed var(--ink-soft); margin-bottom: 3px; user-select: none;
+  position: relative;
 }
 .doc-grp summary::-webkit-details-marker { display: none; }
-.doc-grp summary::before { content: '▸ '; font-size: 11px; color: var(--ink-soft); }
-.doc-grp[open] summary::before { content: '▾ '; }
-.doc-grp summary span { font-size: 11px; color: var(--ink-soft); letter-spacing: 0; }
+.doc-grp summary::before { content: '▸'; position: absolute; left: 3px; top: 7px; font-size: 11px; color: var(--ink-soft); }
+.doc-grp[open] summary::before { content: '▾'; }
+.doc-grp summary span { float: right; font-size: 11px; color: var(--ink-soft); letter-spacing: 0; }
 .doc-navbtn {
   display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px;
   font-size: 13.5px; line-height: 1.45; border-radius: 7px; cursor: pointer; font-family: inherit; color: var(--ink);
@@ -801,8 +801,8 @@ body[data-skin="night"] .doc-nav, body[data-skin="terminal"] .doc-nav { box-shad
 body[data-skin="night"] .doc-body code, body[data-skin="terminal"] .doc-body code { border-color: rgba(255,255,255,.2); }
 @media (max-width: 860px) {
   .doc-wrap { grid-template-columns: 1fr; }
-  .doc-nav { position: static; display: flex; gap: 6px; overflow-x: auto; max-height: none; }
-  .doc-navbtn { width: auto; white-space: nowrap; }
+  .doc-nav { position: static; display: block; overflow: visible; max-height: 46vh; overflow-y: auto; }
+  .doc-navbtn { width: 100%; white-space: normal; }
   .doc-body { padding: 22px 18px 40px; font-size: 15.5px; }
 }
 body.smallfont .doc-body { font-size: 14.5px; }
